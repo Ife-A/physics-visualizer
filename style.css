@@ -1,0 +1,95 @@
+/* style.css
+   This file controls how every page LOOKS (colors, spacing, fonts).
+   HTML = the content, CSS = the looks, JavaScript = the behavior. */
+
+body {
+  font-family: system-ui, sans-serif;
+  background: rgb(228, 228, 228);      /* dark blue background */
+  color: #e2e8f0;           /* light grey text */
+  margin: 0;
+  padding: 24px;
+  line-height: 1.5;
+}
+
+main {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+a { color: #7dd3fc; }
+
+h1 { margin-top: 0; }
+
+/* The home page grid of topic cards */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.card {
+  background: #1e293b;
+  border-radius: 12px;
+  padding: 16px;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #334155;
+}
+.card:hover { border-color: #7dd3fc; }
+.card.soon { opacity: 0.5; }
+
+/* The drawing area */
+canvas {
+  width: 100%;              /* shrink to fit the screen... */
+  background: #020617;
+  border-radius: 12px;
+  border: 1px solid #334155;
+}
+
+/* Sliders and buttons */
+.controls {
+  display: grid;
+  gap: 10px;
+  margin: 16px 0;
+}
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.controls input[type="range"] { flex: 1; }
+.controls .value { min-width: 80px; text-align: right; font-variant-numeric: tabular-nums; }
+
+button {
+  background: #0ea5e9;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { background: #0284c7; }
+
+/* Number readouts under the canvas */
+.readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+.readout {
+  background: #1e293b;
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+.readout small { color: #94a3b8; display: block; }
+.readout strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+
+.note {
+  background: #1e293b;
+  border-left: 4px solid #7dd3fc;
+  padding: 12px 16px;
+  border-radius: 6px;
+  margin-top: 20px;
+}

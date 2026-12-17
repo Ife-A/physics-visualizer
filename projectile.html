@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projectile Motion - Physics Visualizer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <p><a href="index.html">&larr; Back to all topics</a></p>
+    <h1>Projectile motion</h1>
+
+    <!-- The "canvas" is a blank drawing board. JavaScript draws on it. -->
+    <canvas id="canvas" width="800" height="450"></canvas>
+
+    <!-- Sliders. Each one has an id so JavaScript can find it. -->
+    <div class="controls">
+      <label>Launch speed
+        <input type="range" id="speed" min="5" max="50" value="25">
+        <span class="value" id="speedLabel"></span>
+      </label>
+      <label>Launch angle
+        <input type="range" id="angle" min="5" max="85" value="45">
+        <span class="value" id="angleLabel"></span>
+      </label>
+      <label>Gravity
+        <input type="range" id="gravity" min="1" max="25" step="0.1" value="9.8">
+        <span class="value" id="gravityLabel"></span>
+      </label>
+      <label>
+        <input type="checkbox" id="showArrows" checked> Show velocity arrows
+      </label>
+      <div><button id="launch">Launch</button></div>
+    </div>
+
+    <!-- Live numbers while the ball flies -->
+    <div class="readouts">
+      <div class="readout"><small>Time</small><strong id="rTime">0</strong></div>
+      <div class="readout"><small>Horizontal position</small><strong id="rX">0</strong></div>
+      <div class="readout"><small>Height</small><strong id="rY">0</strong></div>
+      <div class="readout"><small>Horizontal velocity</small><strong id="rVx">0</strong></div>
+      <div class="readout"><small>Vertical velocity</small><strong id="rVy">0</strong></div>
+    </div>
+
+    <!-- Predicted numbers from the formulas -->
+    <div class="readouts">
+      <div class="readout"><small>Total flight time</small><strong id="pTime"></strong></div>
+      <div class="readout"><small>Range (how far)</small><strong id="pRange"></strong></div>
+      <div class="readout"><small>Max height</small><strong id="pHeight"></strong></div>
+    </div>
+
+    <div class="note">
+      <strong>What to notice:</strong> The horizontal velocity (green arrow) never changes,
+      because nothing pushes sideways. The vertical velocity (orange arrow) shrinks to zero at the
+      top, then grows downward, because gravity keeps pulling down. The two directions are
+      completely independent. This is the key idea most projectile problems rely on.
+    </div>
+  </main>
+
+  <script src="projectile.js"></script>
+</body>
+</html>
